@@ -1,0 +1,129 @@
+:root {
+  --primary: #6b46c1;
+  --primary-dark: #553c9a;
+  --accent: #ed8936;
+  --bg: #f7fafc;
+  --card: #ffffff;
+  --text: #2d3748;
+  --sidebar: #1a202c;
+  --muted: #718096;
+  --success: #38a169;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 260px;
+  background: var(--sidebar);
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.logo { font-size: 1.5rem; font-weight: 700; margin-bottom: 32px; color: #fbd38d; }
+.sidebar nav { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.nav-link {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+.nav-link:hover, .nav-link.active { background: var(--primary); color: white; }
+.sidebar-stats { font-size: 0.9rem; color: #a0aec0; margin-top: 20px; }
+
+.main { flex: 1; padding: 24px 32px; overflow-y: auto; }
+.top-bar { margin-bottom: 28px; }
+.top-bar h1 { font-size: 1.8rem; margin-bottom: 8px; }
+.daily-tip { color: var(--muted); font-size: 0.95rem; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.tech-grid, .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.card.highlight { border-top: 4px solid var(--accent); }
+.card h3 { margin-bottom: 12px; color: var(--primary-dark); }
+
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: 0.2s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn.secondary { background: #edf2f7; color: var(--text); }
+.btn.secondary:hover { background: #e2e8f0; }
+
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: inherit;
+  margin: 8px 0 12px;
+  font-size: 0.95rem;
+}
+textarea { resize: vertical; }
+
+.progress-bar { height: 10px; background: #edf2f7; border-radius: 20px; overflow: hidden; margin: 12px 0; }
+.fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0%; transition: width 0.4s; }
+
+.btn-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+#timerDisplay { font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+
+.question-list, .ideas-list, .resource-list { padding-right: 18px; }
+.question-list li, .ideas-list li { margin-bottom: 8px; }
+
+.hats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.hat {
+  width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+  font-size: 0.75rem; font-weight: 700; color: #1a202c;
+}
+.hat.white { background: #fff; border: 2px solid #cbd5e0; }
+.hat.red { background: #fc8181; }
+.hat.black { background: #2d3748; color: white; }
+.hat.yellow { background: #f6e05e; }
+.hat.green { background: #68d391; }
+.hat.blue { background: #63b3ed; }
+.hat-output { background: #f7fafc; padding: 14px; border-radius: 8px; min-height: 60px; margin-top: 8px; }
+
+.random-word { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-align: center; margin: 16px 0; }
+.code-block { background: #1a202c; color: #e2e8f0; padding: 12px; border-radius: 8px; font-size: 0.8rem; overflow-x: auto; margin-top: 8px; white-space: pre-wrap; }
+.small { font-size: 0.85rem; color: var(--muted); }
+
+.tech-card { position: relative; }
+.tech-card.completed { border: 2px solid var(--success); }
+.mark-btn { margin-top: 10px; font-size: 0.85rem; }
+
+@media (max-width: 768px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: relative; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .main { padding: 16px; }
+}

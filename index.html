@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="خلاق‌یار — داشبورد تعاملی آموزش و تمرین تفکر خلاق">
+  <meta name="theme-color" content="#6b46c1">
+  <title>خلاق‌یار | داشبورد تفکر خلاق</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">خلاق‌یار ✨</div>
+      <nav>
+        <a href="#" class="nav-link active" data-section="home">خانه</a>
+        <a href="#" class="nav-link" data-section="learn">یادگیری تکنیک‌ها</a>
+        <a href="#" class="nav-link" data-section="practice">تمرین و ابزار</a>
+        <a href="#" class="nav-link" data-section="progress">پیشرفت من</a>
+        <a href="#" class="nav-link" data-section="resources">منابع</a>
+      </nav>
+      <div class="sidebar-stats">
+        <p>ایده‌های ثبت‌شده: <strong id="ideaCount">0</strong></p>
+        <p>تکنیک‌های یادگرفته: <strong id="techCount">0</strong>/۶</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top-bar">
+        <h1 id="pageTitle">داشبورد شما</h1>
+        <div class="daily-tip" id="dailyTip"></div>
+      </header>
+
+      <section id="home" class="section active">
+        <div class="grid">
+          <div class="card highlight">
+            <h3>چالش امروز</h3>
+            <p id="dailyChallenge"></p>
+            <button class="btn" onclick="switchSection('practice')">شروع تمرین</button>
+          </div>
+          <div class="card">
+            <h3>پیشرفت سریع</h3>
+            <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+            <p class="small">تکنیک‌های تکمیل‌شده</p>
+          </div>
+          <div class="card">
+            <h3>نکته خلاقیت</h3>
+            <p id="creativityQuote"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="learn" class="section">
+        <div class="tech-grid" id="techList"></div>
+      </section>
+
+      <section id="practice" class="section">
+        <div class="tools">
+          <div class="card tool">
+            <h3>طوفان فکری ⏱️</h3>
+            <input type="text" id="brainstormProblem" placeholder="مسئله را بنویسید...">
+            <div class="btn-row">
+              <button class="btn" onclick="startBrainstorm(5)">شروع ۵ دقیقه</button>
+              <span id="timerDisplay">۰۵:۰۰</span>
+            </div>
+            <textarea id="brainstormIdeas" rows="6" placeholder="ایده‌ها را بدون سانسور بنویسید..."></textarea>
+            <button class="btn secondary" onclick="saveBrainstorm()">ذخیره ایده‌ها</button>
+          </div>
+
+          <div class="card tool">
+            <h3>مولد SCAMPER</h3>
+            <input type="text" id="scamperItem" placeholder="مثلاً: فنجان قهوه">
+            <button class="btn" onclick="generateSCAMPER()">تولید سوالات</button>
+            <ul id="scamperList" class="question-list"></ul>
+          </div>
+
+          <div class="card tool">
+            <h3>شش کلاه تفکر 🎩</h3>
+            <input type="text" id="hatsProblem" placeholder="مسئله یا تصمیم را بنویسید">
+            <div class="hats">
+              <button class="hat white" data-hat="white">سفید</button>
+              <button class="hat red" data-hat="red">قرمز</button>
+              <button class="hat black" data-hat="black">سیاه</button>
+              <button class="hat yellow" data-hat="yellow">زرد</button>
+              <button class="hat green" data-hat="green">سبز</button>
+              <button class="hat blue" data-hat="blue">آبی</button>
+            </div>
+            <div id="hatOutput" class="hat-output"></div>
+          </div>
+
+          <div class="card tool">
+            <h3>تداعی تصادفی</h3>
+            <button class="btn" onclick="randomWord()">کلمه تصادفی جدید</button>
+            <p class="random-word" id="randomWordDisplay">—</p>
+            <p class="small">این کلمه را به مسئله‌تان ربط دهید. چه شباهت یا استعاره‌ای می‌بینید؟</p>
+          </div>
+
+          <div class="card tool">
+            <h3>نقشه ذهنی ساده</h3>
+            <input type="text" id="mindCenter" placeholder="ایده مرکزی">
+            <textarea id="mindBranches" rows="3" placeholder="شاخه‌ها را با ویرگول جدا کنید"></textarea>
+            <button class="btn" onclick="generateMindmap()">تولید کد Mermaid</button>
+            <pre id="mindmapCode" class="code-block"></pre>
+            <p class="small">کد را کپی کنید و در mermaid.live پیست کنید.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="progress" class="section">
+        <div class="card">
+          <h3>ایده‌های ذخیره‌شده</h3>
+          <div id="savedIdeasList" class="ideas-list"></div>
+          <button class="btn secondary" onclick="exportIdeas()">کپی همه ایده‌ها</button>
+        </div>
+        <div class="card">
+          <h3>تکنیک‌های یادگرفته‌شده</h3>
+          <ul id="completedList"></ul>
+        </div>
+      </section>
+
+      <section id="resources" class="section">
+        <div class="card">
+          <h3>منابع پیشنهادی</h3>
+          <ul class="resource-list">
+            <li>کتاب «تفکر جانبی» و «شش کلاه تفکر» — ادوارد دوبونو</li>
+            <li>تمرین روزانه ۱۰ ایده (حتی احمقانه)</li>
+            <li>پیاده‌روی بدون هدف + دفترچه ایده</li>
+          </ul>
+          <p>این پروژه متن‌باز است. فورک کنید، تکنیک جدید اضافه کنید و Pull Request بفرستید!</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
